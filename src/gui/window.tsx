@@ -1,7 +1,7 @@
 // Window setup: the BulkPublish side panel, its commands, and a settings page.
 import { createResource, createSignal, For, Show } from "solid-js"
 import { Command, MenuItem, Panel, SettingsPage, Style, usePlugin, type PanelTab, type Plugin } from "@opencode/plugin/gui"
-import { countsFor, platformLabel, truncate, type Channel } from "../lib/core"
+import { countsFor, platformLabel, truncate, X_STANDARD_CHAR_LIMIT, type Channel } from "../lib/core"
 import { canRetry, statusLabel } from "../lib/view"
 import { BulkPublish } from "./contract"
 import type { definition } from "./definition"
@@ -65,9 +65,11 @@ function Composer(props: { channels: readonly Channel[]; onSent: () => void }) {
   const [busy, setBusy] = createSignal<string>()
   const zone = Intl.DateTimeFormat().resolvedOptions().timeZone
 
-  const platforms = () => props.channels.filter((c) => chosen().includes(c.id)).map((c) => c.platform)
-  const counts = () => countsFor(text(), platforms())
+  const picked = () => props.channels.filter((c) => chosen().includes(c.id))
+  const counts = () => countsFor(text(), picked())
   const over = () => counts().some((c) => c.over)
+  // Over 280 on X: the account may have a paid subscription we don't know about yet.
+  const overStandardX = () => counts().some((c) => c.over && c.platform === "x" && c.limit === X_STANDARD_CHAR_LIMIT)
   const toggle = (id: number, on: boolean) => setChosen((ids) => (on ? [...ids, id] : ids.filter((x) => x !== id)))
 
   async function attach() {
@@ -192,6 +194,9 @@ function Composer(props: { channels: readonly Channel[]; onSent: () => void }) {
       </div>
       <Show when={over()}>
         <p class="bp-error">{ctx.t("caption.over")}</p>
+      </Show>
+      <Show when={overStandardX()}>
+        <p class="bp-muted">{ctx.t("caption.overX")}</p>
       </Show>
     </section>
   )

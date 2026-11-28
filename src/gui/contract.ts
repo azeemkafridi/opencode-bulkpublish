@@ -10,6 +10,7 @@ const Channel = Schema.Struct({
   name: Schema.String,
   usable: Schema.Boolean,
   problem: Schema.optional(Schema.String),
+  longPosts: Schema.optional(Schema.Boolean),
 })
 
 const Post = Schema.Struct({

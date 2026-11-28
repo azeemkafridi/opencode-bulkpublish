@@ -25,6 +25,8 @@ export const definition = Plugin.define({
       caption: "Caption",
       "caption.placeholder": "What do you want to post?",
       "caption.over": "The caption is too long for one of the chosen networks. Shorten it, or untick that channel.",
+      "caption.overX":
+        "X accounts with a paid X subscription can post up to 25,000 characters: if this account has one, reconnect it on the Channels page in BulkPublish.",
       attach: "Attach image or video",
       "attach.title": "Attach an image or a video",
       "attach.remove": "Remove attachment",

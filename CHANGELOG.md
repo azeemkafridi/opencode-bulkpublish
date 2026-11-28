@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.0 — 2026-11-28
+
+- X accounts with a paid X subscription (Basic, Premium or Premium+) count to
+  25,000 characters instead of 280. With several X accounts chosen, the
+  smallest limit applies, so one standard account holds the caption at 280.
+- An account connected before this needs reconnecting once in BulkPublish to
+  get the longer limit; a caption held at 280 on X now says so.
+
 ## 0.1.0 — 2026-10-28
 
 - First release: connect an API key, list channels, compose with per-network

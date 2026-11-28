@@ -5,7 +5,8 @@ Write, schedule and publish social media posts from OpenCode Desktop.
 - **Connect** your BulkPublish account with an API key.
 - **Compose** a caption with a live character count for every network you pick
   (X, Bluesky, Threads, Mastodon, LinkedIn, Instagram and more), so one network
-  can't reject the whole post.
+  can't reject the whole post. X counts to 280, or to 25,000 for accounts with
+  a paid X subscription.
 - **Attach** an image or a video from your computer.
 - **Publish now, schedule, or save as a draft.** Scheduled times are your local time.
 - **See recent posts** with their status on each network, and **retry** failed ones.

@@ -4,6 +4,7 @@
 
 - YouTube (5,000), Facebook (63,206) and Tumblr (32,768) captions are counted against their limits before sending.
 - A video sent to Threads goes out as a Threads video post; it used to be refused, since a text post takes no media.
+- When a "publish now" request gets a gateway error (502, 503 or 504), the post is kept rather than deleted, as it already was when the request got no answer: it may already be going out. Check Recent posts before trying again.
 
 ## 0.2.1 — 2026-11-28
 

@@ -162,4 +162,21 @@ describe("publish now with no answer", () => {
     ).rejects.toThrow(/couldn't confirm/)
     expect(calls).not.toContain("DELETE /api/posts/77")
   })
+
+  for (const status of [502, 503, 504]) {
+    it(`keeps the post when the publish request gets a ${status}`, async () => {
+      const calls: string[] = []
+      const f = (async (url: string, init: RequestInit) => {
+        const k = `${init.method} ${new URL(url).pathname}`
+        calls.push(k)
+        if (k === "POST /api/posts/77/publish") return new Response("{}", { status })
+        return new Response(JSON.stringify({ id: 77 }), { status: 200 })
+      }) as typeof fetch
+      const client = new BulkPublishClient("https://app.example.com", KEY, f)
+      await expect(
+        send(client, { content: "x", targets: [{ id: 1, platform: "x", name: "me", usable: true }], media: null, mode: "now" }),
+      ).rejects.toThrow(/couldn't confirm/)
+      expect(calls).not.toContain("DELETE /api/posts/77")
+    })
+  }
 })

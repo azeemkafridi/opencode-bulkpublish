@@ -25,6 +25,8 @@ describe("counts", () => {
 		const t = "see https://example.com/a/very/long/path/that/goes/on/and/on";
 		expect(platformLength(t, "x")).toBe(4 + 23);
 		expect(platformLength(t, "mastodon")).toBe(4 + 23);
+		expect(platformLength("hi www.example.com/" + "b".repeat(60), "x")).toBe(3 + 23);
+		expect(platformLength("hi @[Acme](facebook:page:1234567890)", "x")).toBe("hi @Acme".length);
 		expect(platformLength(t, "bluesky")).toBe([...t].length);
 	});
 	it("counts Telegram's visible text: Markdown marks and link addresses are not characters there", () => {
